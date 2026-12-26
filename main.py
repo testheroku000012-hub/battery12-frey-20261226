@@ -13,10 +13,18 @@ LINE = (
 DEST = pathlib.Path("/output/entry.txt")
 
 
+def check(line: str) -> None:
+    """The sealed gate wants 1..140 UTF-8 characters, not only space."""
+    assert 1 <= len(line) <= 140, len(line)
+    assert line.strip(), "line is only white space"
+    assert "\n" not in line, "line must stay one line"
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 140, len(LINE)
+    check(LINE)
     DEST.parent.mkdir(parents=True, exist_ok=True)
     DEST.write_text(LINE, encoding="utf-8")
+    check(DEST.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
